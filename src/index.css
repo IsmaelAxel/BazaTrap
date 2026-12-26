@@ -1,43 +1,33 @@
 @import "tailwindcss";
-
-/* Configuración del modo oscuro */
 @custom-variant dark (&:where(.dark, .dark *));
-
-/* Identidad visual de BazaTrap */
 @theme {
   --color-primary: #ba3217;
-  --color-primary-hover: #962812;
-
-  --color-light: #ffffff;
-  --color-dark: #000000;
-
-  --color-background: #f5f5f5;
-  --color-background-dark: #121212;
-
-  --color-surface: #ffffff;
-  --color-surface-dark: #1e1e1e;
-
   --font-anton: "Anton", sans-serif;
-  --font-inter: "Inter Variable", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
 }
-
-/* Estilos globales */
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
-    @apply bg-white text-black font-inter;
-    @apply dark:bg-background-dark dark:text-white;
-    @apply transition-colors duration-300;
+    @apply bg-white text-[#121212] dark:bg-[#171717] dark:text-white;
   }
-
+  #root {
+    @apply flex min-h-dvh flex-col;
+  }
   button {
     @apply cursor-pointer;
   }
-
-  img {
-    @apply max-w-full;
+  @media (prefers-reduced-motion: no-preference) {
+    body,
+    button,
+    a,
+    article,
+    form,
+    section,
+    input,
+    header,
+    footer,
+    h3,
+    p {
+      @apply transition-colors duration-300 ease-in-out;
+    }
   }
 }
