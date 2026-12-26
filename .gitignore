@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
